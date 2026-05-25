@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Educação no Campo | Escolas do Campo — Dourado & Branco</title>
+  <meta name="description" content="Site com paleta dourada e branca sobre Escolas do Campo, metodologias ativas e valorização da cultura rural para o desenvolvimento sustentável.">
+  <!-- Google Fonts + Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #FFFFFF;
+      color: #2b241c;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* container global */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 1.8rem;
+    }
+
+    /* header - branco com detalhe dourado */
+    .header {
+      background-color: #FFFFFF;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.03);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 2px solid #F7E5B5;
+    }
+
+    .navbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 0;
+      gap: 1rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #B57C1C;
+    }
+
+    .logo i {
+      font-size: 2rem;
+      color: #D4AF37;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #3a2c1f;
+      transition: 0.2s;
+      border-bottom: 2px solid transparent;
+      padding-bottom: 0.2rem;
+    }
+
+    .nav-links a:hover {
+      color: #C68B1E;
+      border-bottom-color: #E4B84A;
+    }
+
+    /* hero com fundo dourado suave / branco */
+    .hero {
+      background: linear-gradient(135deg, #FFFCF5 0%, #FEF7E6 100%);
+      padding: 3.5rem 0 3rem;
+      border-bottom: 1px solid #F5E7CE;
+    }
+
+    .hero-grid {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .hero-content {
+      flex: 1;
+      min-width: 260px;
+    }
+
+    .hero-content h1 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: #4A3A24;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-content p {
+      font-size: 1.2rem;
+      color: #5e4c36;
+      margin-bottom: 2rem;
+      max-width: 550px;
+    }
+
+    .btn-primary {
+      background-color: #D4AF37;
+      color: #2C241A;
+      padding: 0.9rem 2rem;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      transition: all 0.3s;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(180, 130, 30, 0.2);
+    }
+
+    .btn-primary:hover {
+      background-color: #BF9530;
+      color: #ffffff;
+      transform: translateY(-3px);
+      box-shadow: 0 14px 22px rgba(180, 130, 30, 0.25);
+    }
+
+    .hero-image {
+      flex: 1;
+      min-width: 260px;
+      border-radius: 32px;
+      overflow: hidden;
+      box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.15);
+      border: 1px solid #F2E0B5;
+    }
+
+    .hero-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.4s;
+    }
+
+    .hero-image:hover img {
+      transform: scale(1.02);
+    }
+
+    /* sections */
+    section {
+      padding: 4rem 0;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #A57122;
+      margin-bottom: 2rem;
+      position: relative;
+      display: inline-block;
+    }
+
+    .section-title:after {
+      content: '';
+      position: absolute;
+      bottom: -12px;
+      left: 0;
+      width: 70px;
+      height: 3px;
+      background: #E4B84A;
+      border-radius: 6px;
+    }
+
+    .about-grid {
+      display: flex;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .about-text {
+      flex: 1.2;
+    }
+
+    .about-text p {
+      margin-bottom: 1rem;
+      font-size: 1.05rem;
+      color: #3e3326;
+    }
+
+    .about-img {
+      flex: 0.9;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+      border: 1px solid #F0E2CB;
+    }
+
+    .about-img img {
+      width: 100%;
+      display: block;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 1rem;
+    }
+
+    .card {
+      background: white;
+      border-radius: 28px;
+      padding: 1.8rem 1.5rem;
+      transition: 0.25s ease;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.02);
+      border: 1px solid #F5E9D2;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 30px -12px rgba(190, 150, 50, 0.12);
+      border-color: #E9CD93;
+    }
+
+    .card i {
+      font-size: 2.5rem;
+      color: #CEA43B;
+      margin-bottom: 1rem;
+    }
+
+    .card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.8rem;
+      color: #8B5F1C;
+    }
+
+    .card p {
+      color: #544838;
+    }
+
+    .methodologies {
+      background-color: #FFFBF2;
+    }
+
+    .quote-block {
+      background: #FEF7E9;
+      padding: 2rem;
+      border-radius: 2rem;
+      margin: 2rem 0 1rem;
+      text-align: center;
+      font-style: italic;
+      font-size: 1.2rem;
+      border-left: 6px solid #E2B74C;
+      color: #594e3d;
+    }
+
+    .challenge-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.8rem;
+      margin-top: 1rem;
+    }
+
+    .challenge-item {
+      background: white;
+      border-radius: 20px;
+      padding: 1.3rem 1.3rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+      transition: 0.2s;
+      border: 1px solid #F0E3CF;
+    }
+    .challenge-item i {
+      font-size: 1.8rem;
+      color: #D6A235;
+      margin-bottom: 0.8rem;
+    }
+    .challenge-item h4 {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+      color: #85632C;
+    }
+
+    .contact {
+      background: #FEF9EC;
+      text-align: center;
+      border-radius: 48px 48px 0 0;
+      margin-top: 1rem;
+    }
+
+    .contact-info {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin: 1.5rem 0;
+    }
+
+    .contact-card {
+      background: white;
+      padding: 0.9rem 2rem;
+      border-radius: 60px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-weight: 600;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+      border: 1px solid #EFDFBD;
+      color: #8B621F;
+    }
+    .contact-card i {
+      color: #D4AF37;
+      font-size: 1.2rem;
+    }
+
+    footer {
+      background: #2C241C;
+      color: #F5E7CE;
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.9rem;
+      border-top: 3px solid #D4AF37;
+    }
+
+    @media (max-width: 780px) {
+      .navbar {
+        flex-direction: column;
+        align-items: center;
+      }
+      .hero-content h1 {
+        font-size: 2rem;
+      }
+      .section-title {
+        font-size: 1.7rem;
+      }
+      .container {
+        padding: 0 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <div class="container">
+    <div class="navbar">
+      <div class="logo">
+        <i class="fas fa-leaf"></i>
+        <span>EducaCampo</span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#inicio">Início</a></li>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#importancia">Importância</a></li>
+        <li><a href="#metodologias">Metodologias</a></li>
+        <li><a href="#desafios">Desafios</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Hero section -->
+  <section id="inicio" class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <h1>Escolas do Campo:<br> saberes que brilham na terra</h1>
+        <p>Uma educação que nasce do campo, cultiva identidade e fortalece comunidades rurais. Conheça a potência das escolas do campo com raízes douradas.</p>
+        <a href="#sobre" class="btn-primary"><i class="fas fa-seedling"></i> Explorar jornada</a>
+      </div>
+      <div class="hero-image">
+        <img src="https://picsum.photos/id/15/800/500" alt="Paisagem rural com campo verde e montanhas douradas, representando escolas do campo" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- Sobre / O que são Escolas do Campo -->
+  <section id="sobre">
+    <div class="container">
+      <h2 class="section-title">O que são Escolas do Campo?</h2>
+      <div class="about-grid">
+        <div class="about-text">
+          <p><strong>Escola do Campo não é "uma escola no campo"</strong>, mas sim uma escola <strong>com o campo</strong> — enraizada na realidade, cultura e identidade das populações rurais (agricultores familiares, assentados, ribeirinhos, extrativistas e comunidades tradicionais).</p>
+          <p>Essas escolas nascem do movimento de luta por educação pública de qualidade no território rural, articulando trabalho, agroecologia e saberes ancestrais. Valorizam a diversidade, promovem o desenvolvimento sustentável e combatem o êxodo rural.</p>
+          <p>✓ Currículo contextualizado &nbsp;|&nbsp; ✓ Gestão democrática &nbsp;|&nbsp; ✓ Vínculo com a comunidade</p>
+        </div>
+        <div class="about-img">
+          <img src="https://picsum.photos/id/169/600/450" alt="Crianças em atividade educativa ao ar livre no campo" loading="lazy">
+        </div>
+      </div>
+      <div class="quote-block">
+        <i class="fas fa-quote-left" style="margin-right: 10px; color:#CDA639;"></i> "A educação do campo precisa ser uma educação para a libertação, que dialogue com a terra, o trabalho e os saberes populares." 
+        <div style="margin-top: 10px; font-weight: 500;">— Paulo Freire & Movimentos Camponeses</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Importância -->
+  <section id="importancia" style="background-color: #FFFFFF;">
+    <div class="container">
+      <h2 class="section-title">Por que fortalecer as Escolas do Campo?</h2>
+      <div class="cards-grid">
+        <div class="card">
+          <i class="fas fa-hand-holding-heart"></i>
+          <h3>Valorização Cultural</h3>
+          <p>Preserva costumes, saberes da roça, artesanato, histórias e identidade camponesa, fortalecendo o orgulho de pertencer ao campo.</p>
+        </div>
+        <div class="card">
+          <i class="fas fa-people-arrows"></i>
+          <h3>Permanência no Campo</h3>
+          <p>Reduz o êxodo rural ao oferecer educação de qualidade, gerando perspectivas de vida digna e trabalho sustentável.</p>
+        </div>
+        <div class="card">
+          <i class="fas fa-sun-plant-wilt"></i>
+          <h3>Desenvolvimento Sustentável</h3>
+          <p>Estimula práticas agroecológicas, soberania alimentar e formação de jovens protagonistas na construção de territórios vivos.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Metodologias ativas -->
+  <section id="metodologias" class="methodologies">
+    <div class="container">
+      <h2 class="section-title">Metodologias que florescem no campo</h2>
+      <div class="cards-grid">
+        <div class="card">
+          <i class="fas fa-exchange-alt"></i>
+          <h3>Pedagogia da Alternância</h3>
+          <p>Alternância entre tempo-escola e tempo-comunidade, vinculando teoria e práticas agrícolas familiares. Formação integral e contextualizada.</p>
+        </div>
+        <div class="card">
+          <i class="fas fa-chalkboard-user"></i>
+          <h3>Projetos de Aprendizagem Baseada na Terra</h3>
+          <p>Estudos a partir do ambiente local: horta, cultivos, nascentes, criando consciência ecológica e científica.</p>
+        </div>
+        <div class="card">
+          <i class="fas fa-hands-helping"></i>
+          <h3>Currículo Intercultural</h3>
+          <p>Saberes populares e científicos dialogam, valorizando a história da comunidade rural, a economia solidária e o protagonismo juvenil.</p>
+        </div>
+      </div>
+      <div style="margin-top: 2rem; background: #FEF3E2; border-radius: 28px; padding: 1.8rem; border: 1px solid #ECDCA8;">
+        <i class="fas fa-graduation-cap" style="margin-right: 8px; color:#CDA639;"></i> <strong>Destaque:</strong> Escolas de assentamentos e Casas Familiares Rurais (CEFFAs) são exemplos vivos da pedagogia da alternância no Brasil.
+      </div>
+    </div>
+  </section>
+
+  <!-- Desafios e perspectivas -->
+  <section id="desafios">
+    <div class="container">
+      <h2 class="section-title">Desafios & Lutas Atuais</h2>
+      <div class="challenge-list">
+        <div class="challenge-item">
+          <i class="fas fa-road"></i>
+          <h4>Infraestrutura e Acesso</h4>
+          <p>Muitas escolas ainda enfrentam estradas precárias, falta de internet e estrutura física adaptada à realidade rural.</p>
+        </div>
+        <div class="challenge-item">
+          <i class="fas fa-chalkboard"></i>
+          <h4>Formação Docente</h4>
+          <p>É urgente formar educadores com olhar crítico e sensibilidade ao contexto camponês e às especificidades da educação do campo.</p>
+        </div>
+        <div class="challenge-item">
+          <i class="fas fa-landmark"></i>
+          <h4>Políticas Públicas</h4>
+          <p>Garantir financiamento adequado, transporte escolar e reconhecimento oficial da especificidade das escolas do campo.</p>
+        </div>
+        <div class="challenge-item">
+          <i class="fas fa-seedling"></i>
+          <h4>Fortalecimento Comunitário</h4>
+          <p>Enfrentar o preconceito contra o campo e fortalecer a participação das famílias na gestão escolar e projetos pedagógicos.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contato e engajamento -->
+  <section id="contato" class="contact">
+    <div class="container">
+      <h2 class="section-title" style="color: #A26D1F;">Junte-se a essa causa</h2>
+      <p style="max-width: 700px; margin: 0 auto 1rem auto;">Apoie redes de educação do campo, compartilhe conhecimento ou participe de formações. Toda parceria é bem-vinda!</p>
+      <div class="contact-info">
+        <div class="contact-card"><i class="fas fa-envelope"></i> contato@educampo.org</div>
+        <div class="contact-card"><i class="fab fa-instagram"></i> @escolasdocampo_br</div>
+        <div class="contact-card"><i class="fas fa-phone-alt"></i> (61) 98877-4455</div>
+      </div>
+      <p style="margin-top: 0.5rem; font-size: 0.85rem;">Iniciativa de divulgação e valorização da Educação do Campo — Brasil</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <p><i class="fas fa-tree"></i> Educação do Campo: conhecer, respeitar e transformar realidades rurais.</p>
+    <p style="margin-top: 0.8rem;">&copy; 2025 EducaCampo | Site informativo sobre Escolas do Campo, metodologias e direitos à educação contextualizada — Paleta dourada & branca.</p>
+  </div>
+</footer>
+</body>
+</html>
